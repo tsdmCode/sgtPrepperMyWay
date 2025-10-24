@@ -16,7 +16,29 @@ export const getRecords = async (req: Request, res: Response) => {
         teaser: true,
         imageUrl: true,
         stock: true,
-      }
+      },
+    });
+    res.json(data);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Failed to fetch products' });
+  }
+};
+
+export const getAllRecords = async (req: Request, res: Response) => {
+  try {
+    const data = await prisma.product.findMany({
+      where: {
+        isActive: true,
+      },
+      select: {
+        name: true,
+        slug: true,
+        price: true,
+        teaser: true,
+        imageUrl: true,
+        stock: true,
+      },
     });
     res.json(data);
   } catch (error) {
@@ -32,8 +54,8 @@ export const getRecord = async (req: Request, res: Response) => {
       where: { slug: slug },
       include: {
         brand: {},
-        category: {}
-      }
+        category: {},
+      },
     });
     if (!data) res.status(404).json({ error: 'Product not found' });
     res.json(data);
